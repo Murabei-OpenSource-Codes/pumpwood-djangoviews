@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.16-b.0] - 2026-12-04
+
+### Added
+- ``PumpwoodDjangoAppInspect`` — list actions and run fill validation
+  against local models without HTTP.
+- ``PumpwoodDjangoViewsFillOptionsCacheKey`` for structured disk cache
+  keys on ``fill_options`` responses.
+- GitHub Actions CI workflow (``.github/workflows/ci.yml``).
+- ``exception_handler`` module re-exporting ``custom_exception_handler``.
+
+### Changed
+- ``AuxFillOptions`` — ``pumpwood_i8n`` for field metadata translations;
+  ``default_cache`` with ``INFO_CACHE_EXPIRATION`` (
+  ``PUMPWOOD_DJANGOVIEWS__INFO_CACHE_EXPIRATION``, replaces
+  ``INFO_CACHE_TIMEOUT`` / ``PUMPWOOD_DJANGOVIEWS__INFO_CACHE_TIMEOUT``).
+- ``pivot`` on ``PumpWoodDataBaseRestService`` — apply ``limit`` after
+  ``filter_by_dict`` so filters and ordering apply before truncation.
+- README — objective, install, configuration, and corrected cache env
+  documentation.
+- CI — disable automatic documentation generation step.
+
 ## [1.5.12-b.0] - 2026-06-26
 
 ### Added
