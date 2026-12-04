@@ -3,10 +3,10 @@ name = "pumpwood-djangoviews"
 version = "{VERSION}"
 description = "Assist creating views for Django using Pumpwood pattern."
 readme = "README.md"
-requires-python = ">=3.6,<4.0"
+requires-python = ">=3.12"
 license = { text = "BSD-3-Clause License" }
 authors = [
-    {name = "André Andrade Baceti", email = "a.baceti@murabei.com"}
+    {name = "Murabei Data Science", email = "a.baceti@murabei.com"}
 ]
 urls = { Homepage = "https://github.com/Murabei-OpenSource-Codes/pumpwood-djangoviews" }
 classifiers = [
@@ -25,7 +25,8 @@ dependencies = [
     "diskcache>=5.6.3",
     "pumpwood-communication>=2.0",
     "orjson>=3.11.3",
-    "loguru>=0.7.3"
+    "loguru>=0.7.3",
+    "openpyxl>=3.1.5",
 ]
 
 [tool.poetry]
@@ -81,4 +82,8 @@ no-sections = true
 [dependency-groups]
 docs = [
     "mkdocs (>=1.6.1,<2.0.0)"
+<<<<<<< HEAD
 ]
+=======
+]
+>>>>>>> a336b25b68519daf21e2c59c872bc4dd9e45ec0c
