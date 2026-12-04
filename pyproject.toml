@@ -1,6 +1,6 @@
 [project]
 name = "pumpwood-djangoviews"
-version = "1.5.16-b.0"
+version = "1.5.17-b.0"
 description = "Assist creating views for Django using Pumpwood pattern."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -82,8 +82,4 @@ no-sections = true
 [dependency-groups]
 docs = [
     "mkdocs (>=1.6.1,<2.0.0)"
-<<<<<<< HEAD
 ]
-=======
-]
->>>>>>> a336b25b68519daf21e2c59c872bc4dd9e45ec0c

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.17-b.0] - 2026-12-04
+
+### Fixed
+- Remove git merge conflict markers from ``pyproject.toml`` and
+  ``pyproject_template.toml`` that broke TOML parsing in CI.
+
 ## [1.5.16-b.0] - 2026-12-04
 
 ### Added

@@ -33,8 +33,8 @@ Clients consume the routes through ``PumpWoodMicroService`` in
 
 ### Scope
 
-View sets, custom DRF fields, query helpers, and URL routers. Authentication,
-deployment, and workers live in other Pumpwood packages.
+View sets, custom DRF fields, query helpers, and URL routers.
+Authentication, deployment, and workers live in other Pumpwood packages.
 
 ## Documentation
 
@@ -81,8 +81,8 @@ in ``pumpwood_djangoviews.routers`` for a full ``urls.py`` example.
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| ``PUMPWOOD_DJANGOVIEWS__INFO_CACHE_EXPIRATION`` | ``600`` | Seconds to cache ``fill_options`` / metadata responses (disk cache). |
-| ``ENDPOINT_SUFFIX`` | empty | Prepended to slugified route base names when registering routers. |
+| ``PUMPWOOD_DJANGOVIEWS__INFO_CACHE_EXPIRATION`` | ``600`` | Disk cache TTL (seconds) for ``fill_options`` metadata. |
+| ``ENDPOINT_SUFFIX`` | empty | Prefix for slugified router base names. |
 
 After upgrading, clear the fill_options disk cache or wait for
 ``INFO_CACHE_EXPIRATION`` (see ``pumpwood_djangoviews.config``).
