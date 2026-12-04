@@ -3,7 +3,6 @@
 Define base views associated with Pumpwood end-points.
 """
 import pandas as pd
-from typing import Union
 from rest_framework.response import Response
 from pumpwood_communication import exceptions
 from pumpwood_djangoviews.query import filter_by_dict
@@ -26,7 +25,7 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
     expected_cols_bulk_save = []
     """Set the collumns needed at bulk_save."""
 
-    def pivot(self, request) -> Union[list, dict]:
+    def pivot(self, request) -> Response:
         """Pivot QuerySet data acording to columns selected, and filters.
 
         ###### Request payload data:
@@ -55,9 +54,14 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
         ###### Request query data:
         No query parameters.
 
+        Args:
+            request:
+                Django REST framework request; body fields are listed above.
+
         Returns:
-            Return a pandas DataFrame serialized according to format
-            parameter.
+            Response:
+                Body is pivot or melted data serialized with pandas
+                ``DataFrame.to_dict`` using the ``format`` payload field.
 
         Raises:
             PumpWoodForbidden:
@@ -76,6 +80,8 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
                 'value column not at melted data, it is not possible
                  to pivot dataframe.'. Indicates that value column is not
                  avaiable query results, so it not possible to pivot data.
+            PumpWoodException:
+                When ``add_pk_column`` is True and ``columns`` is not empty.
         """
         if len(self.model_variables) == 0:
             msg = "Pivot is not avaiable, set model_variables at view"
@@ -151,7 +157,7 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
             return Response(
                 pivoted_table.reset_index().to_dict(format))
 
-    def bulk_save(self, request) -> dict:
+    def bulk_save(self, request) -> Response:
         r"""Bulk save data.
 
         This end-point is prefereble for large datainputs on Pumpwood, it is
@@ -171,8 +177,9 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
                 Django request.
 
         Returns:
-            A dictonary with key `saved_count` indicating the number of
-            objects that were add to database.
+            Response:
+                JSON body with key ``saved_count`` and the number of objects
+                inserted via ``bulk_create``.
 
         Raises:
             PumpWoodForbidden:

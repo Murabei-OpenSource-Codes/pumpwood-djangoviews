@@ -1,7 +1,7 @@
 """
 Create a custom JSON Renderer.
 
-Use `pumpwood_communication.serializers import pumpJsonDump` to dump
+Use ``pumpwood_communication.serializers.pumpJsonDump`` to dump
 alternative python types such as pandas DataFrames and datetimes, not
 been necessary to treat at the codes.
 """
