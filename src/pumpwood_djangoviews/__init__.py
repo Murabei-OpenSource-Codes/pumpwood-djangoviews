@@ -1,9 +1,7 @@
-"""
-Pumpwood Django Views.
+"""Pumpwood Django Views.
 
-This package helps to develop Pumpwood bases systens using Django backend.
-It will create padronized end-point for each `model_class` (Django Models)
-that can be consumed using PumpWoodMicroserive object from
-pumpwood_communication package.
-```
+This package helps to develop Pumpwood base systems using Django backend.
+It creates standardized end-points for each ``model_class`` (Django models)
+that can be consumed using ``PumpWoodMicroService`` from
+``pumpwood_communication``.
 """

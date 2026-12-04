@@ -23,7 +23,7 @@ def filter_by_dict(query_set, filter_dict: dict = None,
         exclude_dict (dict):
             Dictionary to be used as argument o
             query_set.exclude(**exclude_dict)
-        order_by (dict):
+        order_by (list):
             List with arguments for query_set.order_by(*order_by)
         **kwargs:
             Other unused parameters to help with function call compatibility.

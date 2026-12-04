@@ -8,7 +8,7 @@ import datetime
 import pandas as pd
 import simplejson as json
 from io import BytesIO
-from typing import List, Union, Literal
+from typing import List, Literal
 from django.db import models
 from django.http import HttpResponse
 from django.db.models.fields.files import FieldFile
@@ -463,7 +463,7 @@ class PumpWoodRestService(viewsets.ViewSet):
             raise exceptions.PumpWoodQueryException(
                 message=str(e))
 
-    def retrieve(self, request, pk=None) -> dict:
+    def retrieve(self, request, pk=None) -> Response:
         """Retrieve view to return object with pk.
 
         Query parameters are loaded as json data, ex:
@@ -582,7 +582,7 @@ class PumpWoodRestService(viewsets.ViewSet):
             'attachment; filename=%s' % file_name
         return response
 
-    def delete(self, request, pk=None) -> dict:
+    def delete(self, request, pk=None) -> Response:
         """Delete view.
 
         .. notes::
@@ -724,7 +724,7 @@ class PumpWoodRestService(viewsets.ViewSet):
         except Exception as e:
             raise exceptions.PumpWoodException(str(e))
 
-    def save(self, request) -> dict:
+    def save(self, request) -> Response:
         """Save and update object acording to request.data.
 
         Object will be updated if request.data['pk'] is not None.
@@ -933,7 +933,8 @@ class PumpWoodRestService(viewsets.ViewSet):
 
         return Response(action_descriptions)
 
-    def execute_action(self, request, action_name, pk=None) -> dict:
+    def execute_action(self, request, action_name,
+                       pk=None) -> Response | HttpResponse:
         """Execute action over object or class using parameters.
 
         ###### Request payload data:
@@ -1059,9 +1060,6 @@ class PumpWoodRestService(viewsets.ViewSet):
         Args:
             user_type (Literal['api', 'gui']):
                 When ``gui``, ``Meta.gui_readonly`` marks fields read-only.
-            translate (bool):
-                When ``False``, skip Pumpwood I8n lookups. Use during Kong
-                registration to avoid database access at app startup.
 
         Returns:
             Return information for each column to render search filters on
@@ -1121,7 +1119,7 @@ class PumpWoodRestService(viewsets.ViewSet):
         """
         return Response(self.cls_fields_options())
 
-    def list_view_options(self, request) -> dict:
+    def list_view_options(self, request) -> Response:
         """Return information to render list views on frontend.
 
         ###### Request payload data:
@@ -1180,7 +1178,7 @@ class PumpWoodRestService(viewsets.ViewSet):
             "default_list_fields": list_fields,
             "field_descriptions": fields_options})
 
-    def retrieve_view_options(self, request) -> dict:
+    def retrieve_view_options(self, request) -> Response:
         """Return information to correctly create retrieve view.
 
         Field set are set using gui_retrieve_fieldset attribute of the
@@ -1264,7 +1262,7 @@ class PumpWoodRestService(viewsets.ViewSet):
                 "verbose_field": gui_verbose_field,
                 "fieldset": return_gui_retrieve_fieldset})
 
-    def fill_options_validation(self, request) -> dict:
+    def fill_options_validation(self, request) -> Response:
         """Return fill options for retrieve/save pages.
 
         It will validate partial data fill return update fill options and
@@ -1308,7 +1306,7 @@ class PumpWoodRestService(viewsets.ViewSet):
             "field_descriptions": fill_options,
             "gui_readonly": gui_readonly})
 
-    def aggregate(self, request) -> dict:
+    def aggregate(self, request) -> Response:
         """Aggregate data from model class.
 
         User list parameters to filter and order query and apply aggregation
@@ -1395,7 +1393,7 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
     expected_cols_bulk_save = []
     """Set the collumns needed at bulk_save."""
 
-    def pivot(self, request) -> Union[list, dict]:
+    def pivot(self, request) -> Response:
         """Pivot QuerySet data acording to columns selected, and filters.
 
         ###### Request payload data:
@@ -1424,9 +1422,14 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
         ###### Request query data:
         No query parameters.
 
+        Args:
+            request:
+                Django REST framework request; body fields are listed above.
+
         Returns:
-            Return a pandas DataFrame serialized according to format
-            parameter.
+            Response:
+                Body is pivot or melted data serialized with pandas
+                ``DataFrame.to_dict`` using the ``format`` payload field.
 
         Raises:
             PumpWoodForbidden:
@@ -1445,6 +1448,8 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
                 'value column not at melted data, it is not possible
                  to pivot dataframe.'. Indicates that value column is not
                  avaiable query results, so it not possible to pivot data.
+            PumpWoodException:
+                When ``add_pk_column`` is True and ``columns`` is not empty.
         """
         if len(self.model_variables) == 0:
             msg = "Pivot is not avaiable, set model_variables at view"
@@ -1521,7 +1526,7 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
             return Response(
                 pivoted_table.reset_index().to_dict(format))
 
-    def bulk_save(self, request) -> dict:
+    def bulk_save(self, request) -> Response:
         r"""Bulk save data.
 
         This end-point is prefereble for large datainputs on Pumpwood, it is
@@ -1541,8 +1546,9 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
                 Django request.
 
         Returns:
-            A dictonary with key `saved_count` indicating the number of
-            objects that were add to database.
+            Response:
+                JSON body with key ``saved_count`` and the number of objects
+                inserted via ``bulk_create``.
 
         Raises:
             PumpWoodForbidden:
