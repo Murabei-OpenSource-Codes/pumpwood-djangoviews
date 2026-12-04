@@ -116,14 +116,13 @@ class PumpWoodDataBaseRestService(PumpWoodRestService):
 
         # Limit pivot results if limit parameter is set
         query_set = self.base_query(request=request)
-        if limit is not None:
-            query_set = query_set[:int(limit)]
-
         arg_dict = {
             'query_set': query_set,
             'filter_dict': filter_dict, 'exclude_dict': exclude_dict,
             'order_by': order_by}
         query_set = filter_by_dict(**arg_dict)
+        if limit is not None:
+            query_set = query_set[:int(limit)]
 
         try:
             filtered_objects_as_list = list(
