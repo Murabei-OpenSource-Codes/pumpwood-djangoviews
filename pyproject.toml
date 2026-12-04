@@ -82,4 +82,8 @@ no-sections = true
 [dependency-groups]
 docs = [
     "mkdocs (>=1.6.1,<2.0.0)"
+<<<<<<< HEAD
 ]
+=======
+]
+>>>>>>> a336b25b68519daf21e2c59c872bc4dd9e45ec0c
